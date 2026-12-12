@@ -1,108 +1,118 @@
 import React, { useRef, useEffect, useContext } from 'react';
-import { motion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 
-import { FiGithub, FiExternalLink } from 'react-icons/fi';
-
-import useOnScreen from '../hooks/useScreenView';
+import TechChip from './TechChip';
+import useOnScreen, { SECTION_SPY } from '../hooks/useScreenView';
 import { AppContext } from '../providers/AppStateProvider';
-import Carousel from '../components/Carousel';
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const container = {
-    hidden: { opacity: 0 },
-    show: {
-        opacity: 1,
-        transition: { ease: 'easeInOut', duration: 0.5, staggerChildren: 0.12 },
-    },
+const TechList = ({ tech, label, className }) => (
+    <ul className={cn('flex flex-wrap gap-2', className)} aria-label={label}>
+        {tech.map((name) => (
+            <TechChip key={name} name={name} as="li" />
+        ))}
+    </ul>
+);
+
+// The featured project: its screenshot on the brand stage (a link to the live demo), then its actions
+const FeaturedProject = ({ project }) => {
+    const live = project.links?.Live;
+    const code = project.links?.GitHub;
+    const Stage = live ? 'a' : 'div';
+
+    return (
+        <article className="work-card feature">
+            <Stage
+                className="stage"
+                {...(live && {
+                    href: live,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    'aria-label': `Open the ${project.name} live demo`,
+                })}
+            >
+                <span className="shape stage-circle loop" aria-hidden="true" />
+                <span className="shape stage-pill loop" aria-hidden="true" />
+                <img src={project.cover} alt={project.coverAlt} />
+            </Stage>
+            <div className="feature-body">
+                <h3 className="h-card text-[clamp(26px,2.6vw,32px)] [font-stretch:118%]">{project.name}</h3>
+                <p className="mt-3.5 text-muted-foreground">{project.summary}</p>
+                <TechList tech={project.tech} label={`Built with`} className="mt-5" />
+                {(live || code) && (
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        {live && (
+                            <a
+                                href={live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={cn(buttonVariants({ variant: 'brand', size: 'xl' }), 'max-md:w-full')}
+                            >
+                                <ExternalLink className="h-[18px] w-[18px]" aria-hidden="true" />
+                                Open the live demo
+                            </a>
+                        )}
+                        {code && (
+                            <a
+                                href={code}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={cn(buttonVariants({ variant: 'soft', size: 'xl' }), 'max-md:w-full')}
+                            >
+                                <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+                                Read the code
+                            </a>
+                        )}
+                    </div>
+                )}
+            </div>
+        </article>
+    );
 };
 
-const item = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { ease: 'easeInOut', duration: 0.6 } },
-};
+// A smaller project: its screenshot on a colour stage, name, summary and tools
+const ProjectCard = ({ project }) => (
+    <article className={cn('work-card proj', project.hue)}>
+        <div className="stage">
+            <img src={project.cover} alt={project.coverAlt} loading="lazy" />
+        </div>
+        <div className="proj-body">
+            <h3 className="h-card">{project.name}</h3>
+            <p>{project.summary}</p>
+            <TechList tech={project.tech} label={`${project.name} is built with`} className="mt-auto pt-2.5" />
+        </div>
+    </article>
+);
 
 const Projects = (data) => {
     const { setInProjectsSection } = useContext(AppContext);
 
     const ref = useRef(null);
-    const isVisible = useOnScreen(ref);
+    const isVisible = useOnScreen(ref, SECTION_SPY);
 
     useEffect(() => {
         setInProjectsSection(isVisible);
     }, [isVisible, setInProjectsSection]);
 
+    const shown = data.project.projects.filter((project) => !project.hidden);
+    const featured = shown.filter((project) => project.featured);
+    const others = shown.filter((project) => !project.featured);
+
     return (
-        <section ref={ref} id="projects-section" className="px-4 sm:px-0 md:w-full">
-            <div className="mb-24 mt-16 flex flex-row items-center justify-end">
-                <hr className="mt-6 h-2 w-72 border-t border-purple-600" />
-                <h2 className="ml-4 font-mono text-5xl font-bold text-purple-600">Projects</h2>
+        <section ref={ref} id="projects-section" className="section-pad">
+            <div className="wrap">
+                <h2 className="h-section h-section-bar">Selected work</h2>
+                <div className="work-grid">
+                    {featured.map((project) => (
+                        <FeaturedProject key={project.name} project={project} />
+                    ))}
+                    {others.map((project) => (
+                        <ProjectCard key={project.name} project={project} />
+                    ))}
+                </div>
             </div>
-
-            <motion.div
-                variants={container}
-                initial="hidden"
-                animate={isVisible ? 'show' : 'hidden'}
-                className="grid gap-10 sm:mx-12 sm:grid-cols-2"
-            >
-                {data.project.projects.map((project, i) => {
-                    const liveUrl = project.links?.Live;
-                    const repoUrl = project.links?.GitHub || project.links?.Github;
-
-                    return (
-                        <motion.article
-                            key={i}
-                            variants={item}
-                            className="group relative flex flex-col overflow-hidden rounded-xl border bg-card/70 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/15"
-                        >
-                            <Carousel project={project} />
-                            <div className="flex flex-1 flex-col p-6">
-                                <h3 className="text-2xl font-semibold tracking-tight transition-colors group-hover:text-purple-600 dark:group-hover:text-purple-400">
-                                    {project.name}
-                                </h3>
-                                <div className="mt-3 flex flex-row flex-wrap gap-2">
-                                    {project.tech.map((tech, j) => (
-                                        <Badge key={j} variant="secondary" className="font-medium">
-                                            {tech}
-                                        </Badge>
-                                    ))}
-                                </div>
-                                <p className="mt-4 leading-relaxed text-muted-foreground">
-                                    {project.about}
-                                </p>
-
-                                {(liveUrl || repoUrl) && (
-                                    <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                                        {liveUrl && (
-                                            <a
-                                                href={liveUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className={cn(buttonVariants({ size: 'sm' }), 'shadow-sm shadow-purple-600/20')}
-                                            >
-                                                <FiExternalLink className="h-4 w-4" />
-                                                Live Demo
-                                            </a>
-                                        )}
-                                        {repoUrl && (
-                                            <a
-                                                href={repoUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
-                                            >
-                                                <FiGithub className="h-4 w-4" />
-                                                Code
-                                            </a>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        </motion.article>
-                    );
-                })}
-            </motion.div>
         </section>
     );
 };

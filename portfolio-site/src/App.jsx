@@ -21,9 +21,9 @@ function App() {
             <About />
             <Bio />
             <Experience />
+            <Projects project={data} />
             <div className="sm:mx-auto sm:max-w-screen-xl sm:px-12 sm:pb-24">
               <Skills />
-              <Projects project={data} />
               <Contact />
             </div>
           </main>
