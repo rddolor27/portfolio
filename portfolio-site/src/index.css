@@ -946,6 +946,147 @@
     }
   }
 
+  /* Contact: a bold brand panel, email first */
+  .cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: 36px;
+    padding: clamp(32px, 6vw, 76px);
+    background: linear-gradient(120deg, hsl(var(--brand-a)), hsl(var(--brand-b)) 52%, hsl(var(--brand-c)));
+    color: #fff;
+  }
+
+  .cta > :not(.shape) {
+    position: relative;
+  }
+
+  .cta :focus-visible {
+    outline-color: #fff;
+  }
+
+  .cta-circle {
+    width: 300px;
+    height: 300px;
+    right: -90px;
+    top: -120px;
+    border-radius: 50%;
+    background: hsl(var(--cyan));
+    animation: wander 11s ease-in-out infinite alternate;
+  }
+
+  .cta-pill {
+    width: 190px;
+    height: 60px;
+    right: 168px;
+    bottom: -24px;
+    border-radius: 999px;
+    background: hsl(var(--lime));
+    animation: sway 8s ease-in-out infinite alternate;
+  }
+
+  .cta-quarter {
+    width: 124px;
+    height: 124px;
+    right: 0;
+    bottom: 0;
+    border-radius: 100% 0 0 0;
+    background: hsl(var(--amber));
+    transform-origin: 100% 100%;
+    animation: swell 9s ease-in-out infinite alternate;
+  }
+
+  .cta-email {
+    font-size: clamp(28px, 5.4vw, 72px);
+    line-height: 1.04;
+    font-weight: 640;
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .social-pill.on-brand {
+    background: rgb(3 10 36 / 0.3);
+    border-color: rgb(255 255 255 / 0.46);
+    color: #fff;
+  }
+
+  .swap {
+    display: inline-block;
+    animation: swap 200ms ease both;
+  }
+
+  .cta-form {
+    margin-top: 28px;
+    max-width: 760px;
+    display: grid;
+    gap: 18px;
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+  }
+
+  .cta-field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .cta-field label {
+    font-size: 15px;
+    font-weight: 560;
+  }
+
+  .cta-field input,
+  .cta-field textarea {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid rgb(255 255 255 / 0.66);
+    border-radius: 12px;
+    background: rgb(3 10 36 / 0.38);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    caret-color: #fff;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .cta-field textarea {
+    height: auto;
+    min-height: 132px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+
+  .cta-field input:focus-visible,
+  .cta-field textarea:focus-visible {
+    outline: none;
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.36);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .social-pill.on-brand:hover {
+      border-color: #fff;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cta {
+      border-radius: 26px;
+      padding-top: 56px;
+    }
+
+    .cta-circle {
+      width: 170px;
+      height: 170px;
+      right: -50px;
+      top: -72px;
+    }
+
+    .cta-pill,
+    .cta-quarter {
+      display: none;
+    }
+  }
+
   /* The pause button in the header stops every loop */
   .motion-paused .loop {
     animation-play-state: paused;
@@ -986,6 +1127,22 @@
   to { rotate: -10deg; }
 }
 
+@keyframes swell {
+  to { scale: 1.08; }
+}
+
+@keyframes swap {
+  from { opacity: 0; filter: blur(2px); }
+}
+
+/* the contact form eases in when it opens */
+@starting-style {
+  .cta-form {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 @keyframes drift-a {
   to { translate: 90px 60px; scale: 1.12; }
 }
@@ -1007,5 +1164,13 @@
   .hero-art .shape,
   .portrait {
     animation: fade 300ms ease both;
+  }
+
+  .swap {
+    animation: none;
+  }
+
+  .cta-form {
+    transition: opacity 150ms ease;
   }
 }

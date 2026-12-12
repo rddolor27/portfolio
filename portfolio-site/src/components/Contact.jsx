@@ -1,123 +1,162 @@
-import React, { useRef, useEffect, useContext } from 'react';
+import React, { useRef, useEffect, useContext, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { motion } from 'framer-motion';
+import { Check, CircleCheck, Copy } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 
-import useOnScreen from '../hooks/useScreenView';
+import profile from '../data/profile';
+import useOnScreen, { SECTION_SPY } from '../hooks/useScreenView';
 import { AppContext } from '../providers/AppStateProvider';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-const GmailCopy = () => {
-    const gmailAddress = 'radolor@up.edu.ph';
+// EmailJS sends from the browser; its public key is meant to be client-side
+const EMAILJS = { service: 'service_9mf55uv', template: 'template_2pweal5', publicKey: 'zlCWaO64DPLn7rWrx' };
 
-    const copyToClipboard = () => {
-        navigator.clipboard.writeText(gmailAddress)
-            .then(() => {
-                alert('Gmail address copied to clipboard!');
-            })
-            .catch((err) => {
-                console.error('Failed to copy:', err);
-            });
-    };
-
-    return (
-        <button
-            type="button"
-            onClick={copyToClipboard}
-            className="font-medium text-purple-600 underline-offset-4 hover:underline dark:text-purple-400"
-        >
-            {gmailAddress}
-        </button>
-    );
+const COPY_LABEL = {
+    idle: 'Copy address',
+    done: 'Copied',
+    fail: 'Press Ctrl+C to copy',
 };
 
+// Email first: the address large with a Copy button, then LinkedIn and GitHub. The form opens on request.
 function Contact() {
-    const form = useRef();
+    const form = useRef(null);
+    const copyTimer = useRef(null);
+    const [copyState, setCopyState] = useState('idle');
+    const [formOpen, setFormOpen] = useState(false);
+    const [sendState, setSendState] = useState('idle'); // idle | sending | sent | error
     const { setInContactsSection } = useContext(AppContext);
 
-    const sendEmail = (e) => {
-        e.preventDefault();
-        emailjs.sendForm('service_9mf55uv', 'template_2pweal5', form.current, 'zlCWaO64DPLn7rWrx')
-            .then(() => {
-                e.target.reset();
-            }, (error) => {
-                console.error(error.text);
-            });
-    };
-
     const ref = useRef(null);
-    const isVisible = useOnScreen(ref);
+    const isVisible = useOnScreen(ref, SECTION_SPY);
 
     useEffect(() => {
         setInContactsSection(isVisible);
     }, [isVisible, setInContactsSection]);
 
+    useEffect(() => () => clearTimeout(copyTimer.current), []);
+
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopyState('done');
+        } catch {
+            setCopyState('fail');
+        }
+        clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(() => setCopyState('idle'), 2000);
+    };
+
+    const toggleForm = () => {
+        setFormOpen((open) => !open);
+        setSendState('idle');
+    };
+
+    const sendEmail = (e) => {
+        e.preventDefault();
+        setSendState('sending');
+        emailjs.sendForm(EMAILJS.service, EMAILJS.template, form.current, EMAILJS.publicKey).then(
+            () => setSendState('sent'),
+            (error) => {
+                console.error(error?.text || error);
+                setSendState('error');
+            }
+        );
+    };
+
     return (
-        <section ref={ref} id="contacts-section" className="mt-10 flex flex-col px-4 sm:mt-14 sm:px-[1.25rem]">
-            <div className="mb-24 mt-16 flex flex-row items-center">
-                <h2 className="font-mono text-5xl font-bold text-purple-600">Connect</h2>
-                <hr className="ml-4 mt-6 h-2 w-72 border-t border-purple-600" />
+        <section ref={ref} id="contacts-section" className="section-pad">
+            <div className="wrap">
+                <div className="cta">
+                    <span className="shape cta-circle loop" aria-hidden="true" />
+                    <span className="shape cta-pill loop" aria-hidden="true" />
+                    <span className="shape cta-quarter loop" aria-hidden="true" />
+
+                    <h2 className="h-section max-w-[21ch]">Have a role or a project? Email me.</h2>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                        <a href={`mailto:${profile.email}`} className="cta-email">
+                            {profile.email}
+                        </a>
+                        <button
+                            type="button"
+                            onClick={copyEmail}
+                            className={cn(buttonVariants({ variant: 'white', size: 'xl' }), 'min-w-[176px] max-md:w-full')}
+                        >
+                            {copyState === 'done' ? (
+                                <Check className="h-4 w-4" aria-hidden="true" />
+                            ) : (
+                                <Copy className="h-4 w-4" aria-hidden="true" />
+                            )}
+                            <span aria-live="polite">
+                                <span key={copyState} className="swap">{COPY_LABEL[copyState]}</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-2.5">
+                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="social-pill on-brand">
+                            <FaLinkedinIn className="h-[18px] w-[18px]" aria-hidden="true" />
+                            LinkedIn
+                        </a>
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="social-pill on-brand">
+                            <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+                            GitHub
+                        </a>
+                        <button
+                            type="button"
+                            onClick={toggleForm}
+                            aria-expanded={formOpen}
+                            aria-controls="contact-form"
+                            className="social-pill on-brand"
+                        >
+                            {formOpen ? 'Hide the form' : 'Prefer a form?'}
+                        </button>
+                    </div>
+
+                    {formOpen && (
+                        <form id="contact-form" ref={form} onSubmit={sendEmail} aria-label="Contact form" className="cta-form">
+                            {sendState === 'sent' ? (
+                                <p role="status" className="flex items-center gap-2.5 font-[560]">
+                                    <CircleCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+                                    Message sent. Thanks for reaching out.
+                                </p>
+                            ) : (
+                                <>
+                                    <div className="grid gap-[18px] md:grid-cols-2">
+                                        <div className="cta-field">
+                                            <label htmlFor="contact-name">Name</label>
+                                            <input id="contact-name" name="from_name" type="text" autoComplete="name" required />
+                                        </div>
+                                        <div className="cta-field">
+                                            <label htmlFor="contact-email">Email</label>
+                                            <input id="contact-email" name="from_email" type="email" autoComplete="email" required />
+                                        </div>
+                                    </div>
+                                    <div className="cta-field">
+                                        <label htmlFor="contact-message">Message</label>
+                                        <textarea id="contact-message" name="message" rows={5} required />
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                                        <button
+                                            type="submit"
+                                            disabled={sendState === 'sending'}
+                                            className={buttonVariants({ variant: 'white', size: 'xl' })}
+                                        >
+                                            {sendState === 'sending' ? 'Sending…' : 'Send message'}
+                                        </button>
+                                        {sendState === 'error' && (
+                                            <p role="alert" className="font-[540]">
+                                                The message didn't send. Try again, or email {profile.email} directly.
+                                            </p>
+                                        )}
+                                    </div>
+                                </>
+                            )}
+                        </form>
+                    )}
+                </div>
             </div>
-
-            <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                transition={{ ease: 'easeInOut', duration: 0.7 }}
-                className="mx-auto w-full max-w-2xl"
-            >
-                <p className="mb-8 text-center text-muted-foreground">
-                    You can contact me at <GmailCopy />
-                </p>
-
-                <form
-                    ref={form}
-                    onSubmit={sendEmail}
-                    className="flex flex-col gap-5 rounded-xl border bg-card/70 p-6 shadow-sm backdrop-blur-sm sm:p-8"
-                >
-                    <div className="flex flex-col gap-2">
-                        <Label htmlFor="contact-name">Name</Label>
-                        <Input
-                            id="contact-name"
-                            className="h-11"
-                            placeholder="Name"
-                            type="text"
-                            name="from_name"
-                            required
-                        />
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                        <Label htmlFor="contact-email">Email</Label>
-                        <Input
-                            id="contact-email"
-                            className="h-11"
-                            placeholder="Email"
-                            type="email"
-                            name="from_email"
-                            required
-                        />
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                        <Label htmlFor="contact-message">Your Message</Label>
-                        <Textarea
-                            id="contact-message"
-                            className="h-[198px] resize-none"
-                            placeholder="Your message"
-                            name="message"
-                            required
-                        />
-                    </div>
-
-                    <div className="mb-2 mt-3 flex justify-start">
-                        <Button type="submit" size="lg" className="shadow-lg shadow-purple-600/20">
-                            Send
-                        </Button>
-                    </div>
-                </form>
-            </motion.div>
         </section>
     );
 }
