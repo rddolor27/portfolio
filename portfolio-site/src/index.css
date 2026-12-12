@@ -190,6 +190,92 @@
   .hue-lime { --hue: var(--lime-mark); --fill: var(--lime); --tint: var(--lime-tint); }
   .hue-amber { --hue: var(--amber-mark); --fill: var(--amber); --tint: var(--amber-tint); }
   .hue-coral { --hue: var(--coral-mark); --fill: var(--coral); --tint: var(--coral-tint); }
+
+  /* Moving background: the particle network (fixed) and colour glows that drift across the page */
+  .net {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .atmo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: var(--aura);
+  }
+
+  .blob-1 {
+    width: 640px;
+    height: 640px;
+    left: -220px;
+    top: -220px;
+    background: hsl(var(--blue));
+    animation: drift-a 34s ease-in-out infinite alternate;
+  }
+
+  .blob-2 {
+    width: 560px;
+    height: 560px;
+    right: -220px;
+    top: 160px;
+    background: hsl(var(--cyan));
+    opacity: calc(var(--aura) * 0.55);
+    animation: drift-b 40s ease-in-out infinite alternate;
+  }
+
+  .blob-3 {
+    width: 520px;
+    height: 520px;
+    left: -260px;
+    top: 42%;
+    background: hsl(var(--blue));
+    opacity: calc(var(--aura) * 0.7);
+    animation: drift-b 46s ease-in-out infinite alternate;
+  }
+
+  .blob-4 {
+    width: 560px;
+    height: 560px;
+    right: -260px;
+    top: 66%;
+    background: hsl(var(--cyan));
+    opacity: calc(var(--aura) * 0.45);
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+
+  @media (max-width: 767px) {
+    .blob { filter: blur(80px); }
+    .blob-1 { width: 380px; height: 380px; left: -170px; top: -140px; }
+    .blob-2 { width: 340px; height: 340px; right: -190px; top: 300px; }
+    .blob-3 { width: 340px; height: 340px; left: -200px; }
+    .blob-4 { width: 360px; height: 360px; right: -210px; }
+  }
+
+  /* The pause button in the header stops every loop */
+  .motion-paused .loop {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drift-a {
+  to { translate: 90px 60px; scale: 1.12; }
+}
+
+@keyframes drift-b {
+  to { translate: -80px 70px; scale: 1.08; }
 }
 
 @layer utilities {
@@ -207,5 +293,9 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .loop {
+    animation: none;
   }
 }
