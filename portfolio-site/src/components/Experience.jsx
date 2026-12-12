@@ -14,6 +14,7 @@ const HUES = [
     { className: 'hue-blue', fill: 'var(--blue)' },
     { className: 'hue-cyan', fill: 'var(--cyan)' },
     { className: 'hue-green', fill: 'var(--green)' },
+    { className: 'hue-amber', fill: 'var(--amber)' },
 ];
 
 const Experience = () => {
@@ -51,21 +52,31 @@ const Experience = () => {
                         >
                             <div>
                                 <span className="job-when">{job.period}</span>
-                                <h3 className="h-card mt-4">{job.role}</h3>
-                                <p className="mt-1 text-[17px] font-[560] text-link">{job.company}</p>
+                                <h3 className="h-card mt-4">{job.company}</h3>
                                 <ul className="mt-3.5 flex flex-wrap gap-2">
-                                    {[job.type, job.setting, job.location].map((tag) => (
+                                    {[job.setting, job.location].filter(Boolean).map((tag) => (
                                         <li key={tag} className="tag-pill">{tag}</li>
                                     ))}
                                 </ul>
                             </div>
 
                             <div>
-                                <ul className="job-points">
-                                    {job.points.map((point) => (
-                                        <li key={point}>{point}</li>
-                                    ))}
-                                </ul>
+                                {job.roles.map((role) => (
+                                    <div key={role.title} className="role">
+                                        <div className="role-head">
+                                            <h4 className="role-title">{role.title}</h4>
+                                            <span className="tag-pill">{role.type}</span>
+                                            {job.roles.length > 1 && (
+                                                <span className="tag-pill tabular-nums">{role.period}</span>
+                                            )}
+                                        </div>
+                                        <ul className="job-points">
+                                            {role.points.map((point) => (
+                                                <li key={point}>{point}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
                                 <ul className="mt-5 flex flex-wrap gap-2 pl-5" aria-label={`Tools used at ${job.company}`}>
                                     {job.tech.map((name) => (
                                         <TechChip key={name} name={name} as="li" />
@@ -84,6 +95,12 @@ const Experience = () => {
                         <h3 className="h-card">Education</h3>
                         <p className="mt-1 text-[17px] font-[560]">{education.degree}</p>
                         <p className="text-muted-foreground">{education.school}</p>
+                        <ul className="mt-3.5 flex flex-wrap gap-2">
+                            <li className="job-when">{education.period}</li>
+                            {education.honors.map((honor) => (
+                                <li key={honor} className="tag-pill">{honor}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </div>

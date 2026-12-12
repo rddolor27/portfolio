@@ -693,13 +693,36 @@
     color: hsl(var(--muted-foreground));
   }
 
+  /* one block per role; a promotion stacks a second role under a divider */
+  .role + .role {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid hsl(var(--border));
+  }
+
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
+  .role-title {
+    margin-right: 4px;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 600;
+    font-stretch: 108%;
+    color: hsl(var(--link));
+  }
+
   .job-points {
-    margin-top: 4px;
+    margin-top: 14px;
     padding-left: 20px;
     list-style: disc;
     display: grid;
     gap: 10px;
-    max-width: 76ch;
+    max-width: 64ch;
     font-size: 16px;
     line-height: 1.6;
     color: hsl(var(--muted-foreground));
@@ -750,8 +773,8 @@
       display: none;
     }
 
-    .job-points {
-      margin-top: 20px;
+    .job > div + div {
+      margin-top: 22px;
     }
 
     .edu {
