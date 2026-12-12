@@ -1,7 +1,13 @@
 import { useState, useEffect } from 'react';
 
-export default function useOnScreen(ref) {
+// For the header's active tab: a section counts as "on screen" while it crosses a thin band a third of
+// the way down the viewport, so only one section is active at a time.
+export const SECTION_SPY = { rootMargin: '-30% 0px -60% 0px', threshold: 0 };
+
+export default function useOnScreen(ref, options) {
     const [isIntersecting, setIntersecting] = useState(false);
+    const rootMargin = options?.rootMargin;
+    const threshold = options?.threshold ?? 0.1;
 
     useEffect(() => {
         const node = ref.current;
@@ -10,9 +16,7 @@ export default function useOnScreen(ref) {
 
         const observer = new IntersectionObserver(
             ([entry]) => setIntersecting(entry.isIntersecting),
-            {
-                threshold: 0.1, // Adjust based on when you want to consider it "on screen"
-            }
+            { rootMargin, threshold }
         );
 
         observer.observe(node);
@@ -22,7 +26,7 @@ export default function useOnScreen(ref) {
                 observer.unobserve(node);
             }
         };
-    }, [ref]); // Use `ref` as dependency
+    }, [ref, rootMargin, threshold]);
 
     return isIntersecting;
 }
