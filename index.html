@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <link rel="icon" href="/portfolio/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Rd Dolor — Full-Stack Developer | Machine Learning & Data Analytics Enthusiast" />
+  <meta name="theme-color" content="#07080a" />
+  <meta name="description" content="Rd Dolor, full-stack developer. Web scraping and AI/LLM enthusiast." />
   <link rel="apple-touch-icon" href="/portfolio/logo192.png" />
   <link rel="manifest" href="/portfolio/manifest.json" />
   <title>Rd Dolor</title>
@@ -14,36 +14,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
     rel="stylesheet" />
 
   <script>
-    const html = document.querySelector('html');
-    const isLightOrAuto = localStorage.getItem('hs_theme') === 'light' || (localStorage.getItem('hs_theme') === 'auto' &&
-      !window.matchMedia('(prefers-color-scheme: dark)').matches);
-    const isDarkOrAuto = localStorage.getItem('hs_theme') === 'dark' || (localStorage.getItem('hs_theme') === 'auto' &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    if (isLightOrAuto && html.classList.contains('dark')) html.classList.remove('dark');
-    else if (isDarkOrAuto && html.classList.contains('light')) html.classList.remove('light');
-    else if (isDarkOrAuto && !html.classList.contains('dark')) html.classList.add('dark');
-    else if (isLightOrAuto && !html.classList.contains('light')) html.classList.add('light');
+    // Applies the theme before first paint. hs_theme holds 'dark', 'light' or 'auto';
+    // with nothing stored the site opens dark.
+    (function () {
+      var html = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem('hs_theme'); } catch (e) { }
+      var dark = stored === 'light' ? false
+        : stored === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          : true;
+      html.classList.toggle('dark', dark);
+      html.classList.toggle('light', !dark);
+    })();
   </script>
-  <script type="module" crossorigin src="/portfolio/assets/index-GzHOyv_L.js"></script>
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/Constants-SPF2XdRE.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/MathUtils-Bqtix1pt.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/Utils-D3mp2DjU.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/OptionsUtils-DVJof7Kh.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/ParticlesBounce-B0Z0-6b6.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/RotateDirection-D98JyAXx.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/ColorUtils-BKTy7HXh.js">
-  <link rel="modulepreload" crossorigin href="/portfolio/assets/InteractivityConstants-DQZriU1d.js">
-  <link rel="stylesheet" crossorigin href="/portfolio/assets/index-D7uaWSrC.css">
+  <script type="module" crossorigin src="/portfolio/assets/index-7RC-9iAJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/index-amjdv4dw.css">
 </head>
 
 <body>
   <noscript>You need to enable JavaScript to run this app.</noscript>
-  <div id="root"></div>
+  <div id="root"></div>
 </body>
 
 </html>
