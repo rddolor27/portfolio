@@ -888,6 +888,64 @@
     }
   }
 
+  /* Tools I use */
+  .tool-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tool-card {
+    padding: 26px;
+    border-radius: 22px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .tool-name {
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    line-height: 1.2;
+    font-weight: 620;
+    font-stretch: 110%;
+  }
+
+  .key-tile {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: hsl(var(--tint));
+    color: hsl(var(--hue));
+    display: grid;
+    place-items: center;
+  }
+
+  .key-tile svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 1099px) {
+    .tool-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .tool-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tool-card {
+      padding: 22px;
+    }
+  }
+
   /* The pause button in the header stops every loop */
   .motion-paused .loop {
     animation-play-state: paused;
