@@ -1,6 +1,7 @@
 import Navigationbar from './components/Navigationbar.jsx';
 import Backdrop from './components/Backdrop.jsx';
 import About from './components/About.jsx';
+import Bio from './components/Bio.jsx';
 import Experience from './components/Experience.jsx';
 import Projects from './components/Projects.jsx';
 import Skills from './components/Skills.jsx';
@@ -16,13 +17,16 @@ function App() {
         <Backdrop />
         <div className="relative z-[1]">
           <Navigationbar />
-          <div className="sm:mx-auto sm:max-w-screen-xl sm:px-12 sm:pb-24">
+          <main>
             <About />
-            <Experience />
-            <Skills />
-            <Projects project={data} />
-            <Contact />
-          </div>
+            <Bio />
+            <div className="sm:mx-auto sm:max-w-screen-xl sm:px-12 sm:pb-24">
+              <Experience />
+              <Skills />
+              <Projects project={data} />
+              <Contact />
+            </div>
+          </main>
         </div>
       </div>
     </AppStateProvider>

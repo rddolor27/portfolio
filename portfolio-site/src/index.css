@@ -407,10 +407,179 @@
     }
   }
 
+  /* Hero */
+  .hero-name {
+    font-size: clamp(56px, 9vw, 96px);
+    line-height: 0.94;
+    font-weight: 680;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+  }
+
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px 0 14px;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    font-size: 15px;
+    font-weight: 560;
+    line-height: 1;
+    transition: transform 160ms var(--ease-out), border-color 150ms ease;
+  }
+
+  .social-pill:active {
+    transform: scale(0.97);
+  }
+
+  .hero-art {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1.1;
+    justify-self: end;
+  }
+
+  .shape {
+    position: absolute;
+    display: block;
+  }
+
+  .hero-art .shape {
+    animation: pop 560ms var(--ease-out) both;
+  }
+
+  .shape-block {
+    left: 15%;
+    top: 0;
+    right: 0;
+    bottom: 13%;
+    border-radius: 36px;
+    background: linear-gradient(120deg, hsl(var(--brand-a)), hsl(var(--brand-b)) 52%, hsl(var(--brand-c)));
+    animation-delay: 60ms;
+  }
+
+  .portrait {
+    position: absolute;
+    margin: 0;
+    left: 0;
+    top: 9%;
+    right: 12%;
+    bottom: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    box-shadow: 0 30px 60px -30px hsl(var(--shadow));
+    animation: rise 700ms var(--ease-out) both 120ms;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    display: block;
+  }
+
+  .hero-art .shape-circle {
+    width: 21%;
+    aspect-ratio: 1;
+    right: -4%;
+    bottom: 4%;
+    border-radius: 50%;
+    background: hsl(var(--cyan));
+    animation: pop 560ms var(--ease-out) both, wander 9s ease-in-out infinite alternate;
+    animation-delay: 260ms, 900ms;
+  }
+
+  .hero-art .shape-pill {
+    width: 30%;
+    height: 8%;
+    left: -5%;
+    top: 4.5%;
+    border-radius: 999px;
+    background: hsl(var(--lime));
+    animation: pop 560ms var(--ease-out) both, sway 7s ease-in-out infinite alternate;
+    animation-delay: 320ms, 900ms;
+  }
+
+  .hero-art .shape-quarter {
+    width: 17%;
+    aspect-ratio: 1;
+    left: -5%;
+    bottom: -4%;
+    border-radius: 0 100% 0 0;
+    background: hsl(var(--amber));
+    transform-origin: 0 100%;
+    animation: pop 560ms var(--ease-out) both, tilt 8s ease-in-out infinite alternate;
+    animation-delay: 360ms, 900ms;
+  }
+
+  @media (max-width: 767px) {
+    .hero-art {
+      justify-self: center;
+      max-width: min(400px, calc(100% - 28px));
+      margin-top: 12px;
+    }
+
+    .hero-art .shape-pill,
+    .hero-art .shape-quarter {
+      left: -2%;
+    }
+
+    .hero-art .shape-circle {
+      right: -2%;
+    }
+  }
+
+  /* About me */
+  .statement {
+    margin-top: 36px;
+    max-width: 1040px;
+    font-size: clamp(26px, 3.3vw, 42px);
+    line-height: 1.3;
+    font-weight: 520;
+    letter-spacing: -0.015em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .social-pill:hover {
+      border-color: hsl(var(--link));
+    }
+  }
+
   /* The pause button in the header stops every loop */
   .motion-paused .loop {
     animation-play-state: paused;
   }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes sway {
+  to { translate: 12px 0; }
+}
+
+@keyframes wander {
+  to { translate: -10px -14px; }
+}
+
+@keyframes tilt {
+  to { rotate: -10deg; }
 }
 
 @keyframes drift-a {
@@ -421,18 +590,6 @@
   to { translate: -80px 70px; scale: 1.08; }
 }
 
-@layer utilities {
-  /* Aceternity-style soft purple glow used behind the hero */
-  .hero-glow {
-    background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, hsl(271 81% 56% / 0.15), transparent 70%);
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-600 bg-clip-text text-transparent;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -440,5 +597,11 @@
 
   .loop {
     animation: none;
+  }
+
+  /* the hero still appears, as a fade, without movement */
+  .hero-art .shape,
+  .portrait {
+    animation: fade 300ms ease both;
   }
 }

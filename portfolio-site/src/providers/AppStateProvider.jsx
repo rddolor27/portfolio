@@ -12,6 +12,7 @@ const readMotionPaused = () => {
 
 export const AppStateProvider = ({ children }) => {
     const [inAboutSection, setInAboutSection] = useState(true);
+    const [inBioSection, setInBioSection] = useState(false);
     const [inExperienceSection, setInExperienceSection] = useState(true);
     const [inSkillsSection, setInSkillsSection] = useState(true);
     const [inProjectsSection, setInProjectsSection] = useState(true);
@@ -33,6 +34,7 @@ export const AppStateProvider = ({ children }) => {
         <AppContext.Provider value={
             {
                 inAboutSection, setInAboutSection,
+                inBioSection, setInBioSection,
                 inExperienceSection, setInExperienceSection,
                 inSkillsSection, setInSkillsSection,
                 inProjectsSection, setInProjectsSection,

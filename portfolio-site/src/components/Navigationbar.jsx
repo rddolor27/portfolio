@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 const HEADER_OFFSET = -58;
 
 const NAV_LINKS = [
-    { to: 'about-section', label: 'About', activeKeys: ['inAboutSection'] },
+    { to: 'about-section', label: 'About', activeKeys: ['inAboutSection', 'inBioSection'] },
     { to: 'experience-section', label: 'Experience', activeKeys: ['inExperienceSection'] },
     { to: 'projects-section', label: 'Projects', activeKeys: ['inProjectsSection'] },
     { to: 'skills-section', label: 'Skills', activeKeys: ['inSkillsSection'] },
