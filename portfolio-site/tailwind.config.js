@@ -4,6 +4,10 @@ import forms from '@tailwindcss/forms'
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
+  // hover styles only where a real pointer can hover (no sticky hover on touch)
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     './index.html',
     './src/**/*.{js,jsx,ts,tsx}',
@@ -18,7 +22,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -46,11 +50,29 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        edge: 'hsl(var(--edge))',
+        link: 'hsl(var(--link))',
+        half: 'hsl(var(--half))',
+        plate: 'hsl(var(--plate))',
+        brand: {
+          a: 'hsl(var(--brand-a))',
+          b: 'hsl(var(--brand-b))',
+          c: 'hsl(var(--brand-c))',
+        },
+        // the hue chosen by a .hue-* class on an ancestor
+        hue: {
+          DEFAULT: 'hsl(var(--hue))',
+          fill: 'hsl(var(--fill))',
+          tint: 'hsl(var(--tint))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
     },
   },
