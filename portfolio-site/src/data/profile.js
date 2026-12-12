@@ -11,7 +11,7 @@ const profile = {
     resume: Resume,
     resumeFileName: 'Dolor-Resume.pdf',
     // update when the PDF changes
-    resumeSize: 'PDF, 185 KB',
+    resumeSize: 'PDF, 73 KB',
     bio: {
         statement:
             "Hi, I'm RD, a Computer Science graduate from the University of the Philippines Los Baños and a full-stack developer. I build production systems end to end — POS platforms, admin dashboards, REST and GraphQL APIs, data-scraping automation, and finance tools — with technologies like React, Next.js, NestJS, Spring Boot, and PostgreSQL.",
