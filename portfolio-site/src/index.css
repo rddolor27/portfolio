@@ -705,6 +705,10 @@
     color: hsl(var(--muted-foreground));
   }
 
+  .job-points li {
+    text-wrap: pretty;
+  }
+
   .job-points li::marker {
     color: hsl(var(--hue));
   }
