@@ -38,6 +38,7 @@ const FeaturedProject = ({ project }) => {
                 <img src={project.cover} alt={project.coverAlt} />
             </Stage>
             <div className="feature-body">
+                {project.label && <span className="tag-pill mb-3.5 self-start">{project.label}</span>}
                 <h3 className="h-card text-[clamp(26px,2.6vw,32px)] [font-stretch:118%]">{project.name}</h3>
                 <p className="mt-3.5 text-muted-foreground">{project.summary}</p>
                 <TechList tech={project.tech} label={`Built with`} className="mt-5" />
@@ -72,19 +73,45 @@ const FeaturedProject = ({ project }) => {
     );
 };
 
-// A smaller project: its screenshot on a colour stage, name, summary and tools
-const ProjectCard = ({ project }) => (
-    <article className={cn('work-card proj', project.hue)}>
-        <div className="stage">
-            <img src={project.cover} alt={project.coverAlt} loading="lazy" />
-        </div>
-        <div className="proj-body">
-            <h3 className="h-card">{project.name}</h3>
-            <p>{project.summary}</p>
-            <TechList tech={project.tech} label={`${project.name} is built with`} className="mt-auto pt-2.5" />
-        </div>
-    </article>
-);
+// A smaller project: its screenshot (or its icon) on a colour stage, name, summary, tools and source code
+const ProjectCard = ({ project }) => {
+    const code = project.links?.GitHub;
+    const Icon = project.icon;
+
+    return (
+        <article className={cn('work-card proj', project.hue)}>
+            <div className="stage">
+                {project.cover ? (
+                    <img src={project.cover} alt={project.coverAlt} loading="lazy" />
+                ) : (
+                    <span className="stage-icon" aria-hidden="true">
+                        {Icon && <Icon />}
+                    </span>
+                )}
+            </div>
+            <div className="proj-body">
+                {project.label && <span className="tag-pill self-start">{project.label}</span>}
+                <h3 className="h-card">{project.name}</h3>
+                {project.points ? (
+                    <ul className="job-points proj-points">
+                        {project.points.map((point) => (
+                            <li key={point}>{point}</li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p>{project.summary}</p>
+                )}
+                <TechList tech={project.tech} label={`${project.name} is built with`} className="mt-auto pt-2.5" />
+                {code && (
+                    <a href={code} target="_blank" rel="noopener noreferrer" className="social-pill mt-1.5 self-start">
+                        <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+                        Source code
+                    </a>
+                )}
+            </div>
+        </article>
+    );
+};
 
 const Projects = (data) => {
     const { setInProjectsSection } = useContext(AppContext);

@@ -787,7 +787,7 @@
   .work-grid {
     margin-top: 48px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -868,12 +868,35 @@
     box-shadow: 0 20px 40px -22px hsl(var(--shadow));
   }
 
+  /* a project without a screenshot: its icon, sized like a screenshot, on the card's colour */
+  .stage-icon {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    border-radius: 10px 10px 0 0;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+
+  .stage-icon svg {
+    width: 72px;
+    height: 72px;
+    stroke-width: 1.5;
+  }
+
   .proj-body {
     flex: 1;
     padding: 24px 24px 26px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+
+  .proj-points {
+    margin-top: 0;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   .proj-body p {
@@ -889,10 +912,6 @@
   }
 
   @media (max-width: 1099px) {
-    .work-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .feature {
       grid-template-columns: 1fr;
     }
