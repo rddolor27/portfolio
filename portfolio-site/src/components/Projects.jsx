@@ -73,8 +73,9 @@ const FeaturedProject = ({ project }) => {
     );
 };
 
-// A smaller project: its screenshot (or its icon) on a colour stage, name, summary, tools and source code
+// A smaller project: its screenshot (or its icon) on a colour stage, name, summary, tools, live site and source code
 const ProjectCard = ({ project }) => {
+    const live = project.links?.Live;
     const code = project.links?.GitHub;
     const Icon = project.icon;
 
@@ -102,11 +103,21 @@ const ProjectCard = ({ project }) => {
                     <p>{project.summary}</p>
                 )}
                 <TechList tech={project.tech} label={`${project.name} is built with`} className="mt-auto pt-2.5" />
-                {code && (
-                    <a href={code} target="_blank" rel="noopener noreferrer" className="social-pill mt-1.5 self-start">
-                        <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
-                        Source code
-                    </a>
+                {(live || code) && (
+                    <div className="mt-1.5 flex flex-wrap gap-2.5">
+                        {live && (
+                            <a href={live} target="_blank" rel="noopener noreferrer" className="social-pill">
+                                <ExternalLink className="h-[18px] w-[18px]" aria-hidden="true" />
+                                Live site
+                            </a>
+                        )}
+                        {code && (
+                            <a href={code} target="_blank" rel="noopener noreferrer" className="social-pill">
+                                <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+                                Source code
+                            </a>
+                        )}
+                    </div>
                 )}
             </div>
         </article>
