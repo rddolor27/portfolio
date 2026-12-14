@@ -1,5 +1,6 @@
 import { MessagesSquare, ShoppingBag, UserSearch } from 'lucide-react';
 
+import ChikinCorner1 from '../assets/project_images/ChikinCorner-images/ChikinCornerPage1.jpg';
 import ClusteraLDA1 from '../assets/project_images/Clustera-images/LDApage1.JPG';
 import Interpreter1 from '../assets/project_images/LOLCode-Interpreter-images/interpreter1.png';
 import TrackIt1 from '../assets/project_images/TrackIt-images/TrackItPage1.JPG';
@@ -39,6 +40,19 @@ const data = {
             ],
             tech: ['NestJS', 'Next.js', 'PostgreSQL', 'Gemini API', 'Google Cloud'],
             links: {},
+        },
+        {
+            name: 'Chikin Corner',
+            label: 'Freelance project',
+            hue: 'hue-amber',
+            cover: ChikinCorner1,
+            coverAlt: "Chikin Corner's home page: the headline Everyday is Chikin Day!, today's hours and an Order on Messenger button",
+            summary:
+                'Built the live website for Chikin Corner, a boneless fried chicken shop near UPLB in Los Baños, with the menu and 13 flavors, ordering through Messenger and GrabFood, party orders, hours and directions, and a small browser mini-game.',
+            tech: ['Next.js', 'Tailwind CSS'],
+            links: {
+                Live: 'https://chikincorner.com',
+            },
         },
         {
             name: 'Hulya',
